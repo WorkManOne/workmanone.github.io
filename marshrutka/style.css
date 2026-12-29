@@ -1,0 +1,69 @@
+@font-face { font-family: "Balsamiq Sans"; font-weight: 700; font-display: swap; src: url(balsamiq-bold.woff2) format("woff2"); }
+:root { --ink: #2A2340; --road: #6B5A98; --dusk: #5B4B7A; --milk: #FFF7EA; --yellow: #F4B942; --slab: #8580A6; --ticket: #F9E6B3; --paper: #FFFFFF; --text: var(--ink); --soft: #5B4B7A; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--text); background: var(--paper); font: 400 1.0625rem/1.55 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, .here, .talk { font-family: "Balsamiq Sans", ui-rounded, system-ui, sans-serif; font-weight: 700; }
+h1 { font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4rem); line-height: 1.06; margin: 0 0 1.1rem; text-wrap: balance; }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 8px; }
+.ready[lang="en"] [data-l="ru"], .ready[lang="ru"] [data-l="en"] { display: none; }
+
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; max-width: 68rem; margin: 0 auto; padding: 1.1rem 1.5rem; }
+nav a { text-decoration: none; padding: .35rem 0; }
+nav a:hover { text-decoration: underline; }
+.here { display: flex; align-items: center; gap: .65rem; font-size: 1.25rem; }
+.here:hover { text-decoration: none; }
+.here img { border-radius: 10px; }
+.langs { margin-left: auto; display: flex; gap: 1rem; }
+.langs [aria-current] { text-decoration: underline; }
+
+/* The road from above: the bus stands in its lane, the kerb is below. */
+.road { background: var(--road); color: var(--milk); overflow: hidden; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 1rem 4rem; align-items: center; max-width: 68rem; margin: 0 auto; padding: 1rem 1.5rem 0; }
+.words p { max-width: 34rem; margin: 0 0 1rem; font-size: 1.15rem; }
+.words .soon { font-weight: 700; color: #FFD977; }
+.stop { position: relative; padding: 1.5rem 0 1.75rem; }
+.stop::before, .stop::after { content: ""; position: absolute; top: -8rem; bottom: 0; width: 6px; background: repeating-linear-gradient(#A99AC6 0 44px, transparent 44px 92px); opacity: .7; }
+.stop::before { left: 0; } .stop::after { right: 0; }
+.bus { position: relative; width: min(100% - 4.5rem, 21.5rem); margin: 0 auto; cursor: pointer; }
+.bus > img { display: block; width: 100%; height: auto; }
+.rider { position: absolute; padding: 0; border: 0; background: none; pointer-events: none; animation: sit .45s calc(.25s + var(--i) * .16s) cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.rider img { display: block; width: 100%; height: auto; }
+.rider.hop { animation: hop .38s ease-out; }
+@keyframes sit { from { opacity: 0; transform: translateY(45%) scale(.85); } }
+@keyframes hop { 40% { transform: scale(1.07) rotate(-2deg); } }
+.talk { display: grid; place-items: center; width: min(100% - 2.5rem, 24rem); min-height: 4.4rem; margin: .5rem auto 0; padding: .6rem 1.1rem; border-radius: 18px; background: var(--ink); color: var(--milk); line-height: 1.3; text-align: center; text-wrap: balance; }
+
+.home { background: var(--slab); }
+.pavement { background: var(--slab); border-top: 14px solid #A5A0C2; color: var(--ink); padding: 3rem 0 2rem; }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: min(15.5rem, 64vw); gap: 1.1rem; margin: 0 auto; padding: 0 max(1.5rem, (100vw - 65rem) / 2) 1rem; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; }
+.shots li { scroll-snap-align: center; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 22px; }
+
+/* A ticket torn off the roll, as in the game. */
+.ticket { max-width: 44rem; margin: 2.5rem auto; padding: 1.6rem 2.4rem 1.7rem; color: var(--ink); background: radial-gradient(circle at 0 50%, transparent 13px, var(--ticket) 13.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 13px, var(--ticket) 13.5px) right / 51% 100% no-repeat; border-radius: 14px; }
+.ticket h2 { margin: 0 0 .6rem; font-size: 1.6rem; line-height: 1.2; }
+.ticket ul { margin: 0; padding-left: 1.15rem; } .ticket li { margin: .45rem 0; }
+footer { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; justify-content: center; padding: .5rem 1.5rem 1rem; }
+
+/* Help and privacy: the road stays a strip, the rest is for reading. */
+.page nav { max-width: 47rem; }
+.page main { max-width: 47rem; margin: 0 auto; padding: 2.6rem 1.5rem 3rem; }
+.page h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.7rem); line-height: 1.12; margin-bottom: .4rem; }
+.page h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.1rem 0 .35rem; }
+.page p, .page ul { margin: .6rem 0; } .page li { margin: .35rem 0; }
+.page .date { color: var(--soft); }
+html:not(.ready) .page section + section { margin-top: 4rem; }
+.page footer { border-top: 6px dashed #D9CFE6; margin-top: 3rem; padding: 1.4rem 0 0; justify-content: flex-start; }
+
+@media (max-width: 50rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: .5rem; }
+  .words h1 { max-width: 12em; } .stop::before, .stop::after { top: 0; }
+  nav { gap: .2rem 1.1rem; } .here { width: 100%; } .langs { margin-left: auto; }
+  .ticket { margin-inline: 1.25rem; padding-inline: 1.9rem; }
+}
+@media (prefers-color-scheme: dark) {
+  .page { --paper: #2A2340; --text: #F6EFE0; --soft: #C9BCE0; } .page footer { border-color: #4B3F69; }
+}
+@media (prefers-reduced-motion: reduce) { .rider, .rider.hop { animation: none; } }

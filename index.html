@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirill Arkhipov · Кирилл Архипов</title>
+<meta name="description" content="Apps for iPhone by Kirill Arkhipov: Marshrutka and Norm.">
+<link rel="icon" href="marshrutka/img/icon.webp">
+<style>
+@font-face { font-family: "Balsamiq Sans"; font-weight: 700; font-display: swap; src: url(marshrutka/balsamiq-bold.woff2) format("woff2"); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #6B5A98; color: #FFF7EA; font: 400 1.0625rem/1.5 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 40rem; margin: 0 auto; padding: clamp(2.5rem, 9vh, 6rem) 1.5rem 3rem; }
+h1, h2 { font-family: "Balsamiq Sans", ui-rounded, system-ui, sans-serif; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.2rem); }
+h2 { font-size: 1.6rem; }
+.lead { margin: .5rem 0 2.6rem; }
+/* The route: a line with a stop for every app. */
+ul { list-style: none; margin: 0; padding: 0; }
+li { position: relative; padding: 0 0 2.6rem 3rem; }
+li::before { content: ""; position: absolute; left: 10px; top: 2.4rem; bottom: -2.4rem; width: 6px; background: #A99AC6; }
+li:last-child::before { display: none; }
+li::after { content: ""; position: absolute; left: 0; top: 2rem; width: 26px; height: 26px; border-radius: 50%; background: #F4B942; border: 5px solid #2A2340; }
+.app { display: flex; gap: 1.2rem; align-items: center; color: inherit; text-decoration: none; }
+.app img { width: 90px; height: 90px; border-radius: 21px; flex: none; }
+.app:hover h2 { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .15em; }
+.app p { margin: .3rem 0 0; }
+@media (max-width: 32rem) { li { padding-left: 2.3rem; } .app { gap: .9rem; align-items: flex-start; } .app img { width: 62px; height: 62px; border-radius: 15px; } li::before { top: 1.2rem; bottom: -1.2rem; } li::after { top: 1.1rem; } }
+:focus-visible { outline: 3px solid #F4B942; outline-offset: 6px; border-radius: 12px; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+<h1>Kirill Arkhipov</h1>
+<p class="lead">I make apps for iPhone. <span lang="ru">Делаю приложения для iPhone.</span></p>
+<ul>
+<li><a class="app" href="marshrutka/"><img src="marshrutka/img/icon.webp" alt=""><div><h2>Marshrutka <span lang="ru">Маршрутка</span></h2><p>A quiet seat puzzle in a small yellow minibus. Coming soon.<br><span lang="ru">Уютная укладка пассажиров в жёлтый автобус. Скоро.</span></p></div></a></li>
+<li><a class="app" href="NormSchedule-privacy-policy/"><img src="norm.webp" alt=""><div><h2>Norm</h2><p>A class timetable with widgets and Apple Watch.<br><span lang="ru">Расписание занятий с виджетами и Apple Watch.</span></p></div></a></li>
+</ul>
+<footer><a href="mailto:marshrutka.game@gmail.com">marshrutka.game@gmail.com</a></footer>
+</main>
+</body>
+</html>
